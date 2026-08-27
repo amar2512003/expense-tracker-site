@@ -1,140 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker — Download</title>
+<style>
+  :root{
+    --paper:#f6f3ea;
+    --paper-dark:#efe9d8;
+    --ink:#1f2a24;
+    --ink-soft:#5b6660;
+    --green:#1f6f4a;
+    --green-dark:#144d33;
+    --line:#c9c2ac;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper-dark);
+    color:var(--ink);
+    font-family:'Courier New', ui-monospace, SFMono-Regular, Menlo, monospace;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+  }
 
-    <title>Expense Tracker</title>
+  .receipt{
+    background:var(--paper);
+    width:100%;
+    max-width:420px;
+    padding:40px 32px 32px;
+    position:relative;
+    box-shadow:0 30px 60px -20px rgba(20,30,25,0.35);
+    background-image:
+      repeating-linear-gradient(180deg, transparent, transparent 27px, rgba(31,42,36,0.035) 28px);
+  }
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  /* torn edge top & bottom */
+  .receipt::before,
+  .receipt::after{
+    content:"";
+    position:absolute;
+    left:0; right:0;
+    height:14px;
+    background:
+      linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0/16px 16px repeat-x,
+      linear-gradient(-135deg, var(--paper) 50%, transparent 50%) 0 0/16px 16px repeat-x;
+    background-color:transparent;
+  }
+  .receipt::before{ top:-13px; transform:scaleY(-1); }
+  .receipt::after{ bottom:-13px; }
 
-        body {
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #10051f, #32115c);
-            color: white;
-        }
+  .eyebrow{
+    text-align:center;
+    font-size:11px;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
 
-        .container {
-            width: 90%;
-            max-width: 700px;
-            text-align: center;
-            padding: 50px 30px;
-            border-radius: 25px;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(15px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-        }
+  h1{
+    text-align:center;
+    font-size:26px;
+    letter-spacing:0.02em;
+    margin:0 0 4px;
+    color:var(--ink);
+  }
 
-        .logo {
-            width: 80px;
-            height: 80px;
-            margin: auto;
-            border-radius: 22px;
-            background: linear-gradient(135deg, #8b5cf6, #c084fc);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
-        }
+  .tagline{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:0 0 26px;
+  }
 
-        h1 {
-            margin-top: 25px;
-            font-size: 42px;
-        }
+  .rule{
+    border:none;
+    border-top:1.5px dashed var(--line);
+    margin:20px 0;
+  }
 
-        p {
-            margin-top: 15px;
-            color: #cfc7dc;
-            font-size: 18px;
-            line-height: 1.6;
-        }
+  .line-item{
+    display:flex;
+    justify-content:space-between;
+    font-size:12.5px;
+    padding:5px 0;
+    color:var(--ink);
+  }
+  .line-item span:first-child{ color:var(--ink-soft); }
 
-        .features {
-            margin: 30px 0;
-            text-align: left;
-            line-height: 2;
-            color: #ddd;
-        }
+  .total-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    font-weight:700;
+    padding-top:10px;
+    margin-top:6px;
+    border-top:1.5px solid var(--ink);
+  }
 
-        .download {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 16px 35px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #8b5cf6, #a855f7);
-            color: white;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
+  .download-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    margin-top:28px;
+    padding:16px 18px;
+    background:var(--green);
+    color:#fdfbf3;
+    border:none;
+    border-radius:2px;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    text-decoration:none;
+    cursor:pointer;
+    transition:background 0.15s ease, transform 0.1s ease;
+  }
+  .download-btn:hover{ background:var(--green-dark); }
+  .download-btn:active{ transform:translateY(1px); }
+  .download-btn svg{ width:16px; height:16px; flex-shrink:0; }
 
-        .download:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
-        }
+  .meta{
+    text-align:center;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    margin-top:12px;
+    letter-spacing:0.03em;
+  }
 
-        .size {
-            margin-top: 15px;
-            font-size: 13px;
-            color: #aaa;
-        }
+  .barcode{
+    margin-top:28px;
+    height:36px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--ink) 0px, var(--ink) 2px,
+      transparent 2px, transparent 5px,
+      var(--ink) 5px, var(--ink) 6px,
+      transparent 6px, transparent 10px,
+      var(--ink) 10px, var(--ink) 12px,
+      transparent 12px, transparent 15px
+    );
+    opacity:0.85;
+  }
+  .footer-note{
+    text-align:center;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    margin-top:10px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+  }
 
-        footer {
-            margin-top: 35px;
-            font-size: 13px;
-            color: #888;
-        }
-    </style>
+  @media (prefers-reduced-motion: no-preference){
+    .receipt{ animation:drop 0.5s cubic-bezier(.2,.8,.25,1) both; }
+  }
+  @keyframes drop{
+    from{ opacity:0; transform:translateY(-14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+</style>
 </head>
-
 <body>
 
-<div class="container">
-
-    <div class="logo">
-        ₹
-    </div>
-
+  <div class="receipt">
+    <div class="eyebrow">Order Receipt</div>
     <h1>Expense Tracker</h1>
+    <p class="tagline">Track every rupee. Miss nothing.</p>
 
-    <p>
-        Take control of your money with a simple,
-        powerful expense tracking app.
-    </p>
+    <hr class="rule">
 
-    <div class="features">
-        ✓ Track your expenses<br>
-        ✓ Manage your monthly budget<br>
-        ✓ Set savings goals<br>
-        ✓ Manage bills and categories<br>
-        ✓ View spending insights
-    </div>
+    <div class="line-item"><span>Platform</span><span>Android (.apk)</span></div>
+    <div class="line-item"><span>Version</span><span>1.0.0</span></div>
+    <div class="line-item"><span>File size</span><span>~15.9 MB</span></div>
+    <div class="line-item"><span>Price</span><span>Free</span></div>
 
-    <a class="download"
-       href="ExpenseTracker.apk"
-       download>
-        ↓ Download Android App
+    <div class="total-row"><span>Total</span><span>₹0.00</span></div>
+
+    <a href="ExpenseTracker.apk" download class="download-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12"/>
+        <path d="M7 10l5 5 5-5"/>
+        <path d="M5 21h14"/>
+      </svg>
+      Download APK
     </a>
 
-    <div class="size">
-        Android APK • ~16 MB
-    </div>
+    <p class="meta">Unknown sources must be enabled to install</p>
 
-    <footer>
-        Expense Tracker © 2026
-    </footer>
-
-</div>
+    <div class="barcode"></div>
+    <p class="footer-note">Thank you for downloading</p>
+  </div>
 
 </body>
 </html>
